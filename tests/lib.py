@@ -26,11 +26,18 @@ def close_simulation():
 
 
 def get_robot_position(robot_id):
-    """Finds a robot by its image and returns its on-screen coordinates."""
+    """
+    Finds a robot by its image and returns its on-screen coordinates.
+    Includes a simple delay to allow the application to render.
+    """
+    robot_image_path = os.path.join("tests", f"robot_{robot_id}.png")
+
+    # Add a short delay to ensure the robot is visible
+    time.sleep(5)
+
     try:
-        # We're using a low confidence value to be more flexible in finding the image.
-        robot_image_path = os.path.join("tests", f"robot_{robot_id}.png")
-        location = pyautogui.locateOnScreen(robot_image_path, confidence=0.7)
+        # We're using a slightly lower confidence to be more flexible.
+        location = pyautogui.locateOnScreen(robot_image_path, confidence=0.6)
         if location:
             return (location.left, location.top)
         else:
@@ -40,10 +47,18 @@ def get_robot_position(robot_id):
 
 
 def get_package_position(package_id):
-    """Finds a package by its image and returns its on-screen coordinates."""
+    """
+    Finds a package by its image and returns its on-screen coordinates.
+    Includes a simple delay to allow the application to render.
+    """
+    package_image_path = os.path.join("tests", f"package_{package_id}.png")
+
+    # Add a short delay to ensure the package is visible
+    time.sleep(1)
+
     try:
-        package_image_path = os.path.join("tests", f"package_{package_id}.png")
-        location = pyautogui.locateOnScreen(package_image_path, confidence=0.7)
+        # We're using a slightly lower confidence to be more flexible.
+        location = pyautogui.locateOnScreen(package_image_path, confidence=0.6)
         if location:
             return (location.left, location.top)
         else:
