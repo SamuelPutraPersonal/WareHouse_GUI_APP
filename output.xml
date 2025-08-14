@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.6 on win32)" generated="2025-08-14T12:46:41.206964" rpa="false" schemaversion="5">
+<suite id="s1" name="Test Simulation" source="c:\Users\samue\Desktop\Projects\Python\warehouse-gui-app\tests\test_simulation.robot">
+<test id="s1-t1" name="Verify Robot Movement" line="7">
+<kw name="Start Simulation" owner="lib">
+<msg time="2025-08-14T12:46:43.381388" level="INFO">Simulation started.</msg>
+<doc>Starts the Tkinter simulation by running the main.py script.</doc>
+<status status="PASS" start="2025-08-14T12:46:41.377509" elapsed="2.008150"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-14T12:46:44.388102" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-14T12:46:43.387089" elapsed="1.001541"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- Verifying Initial State ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-14T12:46:44.389700" elapsed="0.000862"/>
+</kw>
+<kw name="Get Robot Position" owner="lib">
+<msg time="2025-08-14T12:46:44.467814" level="INFO">${initial_robot_x} = (np.int64(173), np.int64(337))</msg>
+<var>${initial_robot_x}</var>
+<arg>101</arg>
+<doc>Finds a robot by its image and returns its on-screen coordinates.</doc>
+<status status="PASS" start="2025-08-14T12:46:44.391327" elapsed="0.076622"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Robot 101 initial position: ${initial_robot_x}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-14T12:46:44.468236" elapsed="0.000280"/>
+</kw>
+<kw name="Get Package Position" owner="lib">
+<msg time="2025-08-14T12:46:44.533769" level="INFO">${initial_package_x} = (np.int64(173), np.int64(311))</msg>
+<var>${initial_package_x}</var>
+<arg>1</arg>
+<doc>Finds a package by its image and returns its on-screen coordinates.</doc>
+<status status="PASS" start="2025-08-14T12:46:44.468733" elapsed="0.065187"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Package 1 initial position: ${initial_package_x}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-14T12:46:44.534194" elapsed="0.000302"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- Waiting 5 seconds for the simulation to progress... ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-14T12:46:44.534714" elapsed="0.000179"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-14T12:46:49.535615" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-14T12:46:44.535115" elapsed="5.000941"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- Verifying Final State ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-14T12:46:49.537562" elapsed="0.001058"/>
+</kw>
+<kw name="Get Robot Position" owner="lib">
+<msg time="2025-08-14T12:46:49.608161" level="INFO">${final_robot_x} = (np.int64(413), np.int64(247))</msg>
+<var>${final_robot_x}</var>
+<arg>101</arg>
+<doc>Finds a robot by its image and returns its on-screen coordinates.</doc>
+<status status="PASS" start="2025-08-14T12:46:49.539555" elapsed="0.068753"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Robot 101 final position: ${final_robot_x}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-14T12:46:49.608599" elapsed="0.000236"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<arg>${initial_robot_x}</arg>
+<arg>${final_robot_x}</arg>
+<arg>Robot did not move.</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2025-08-14T12:46:49.609046" elapsed="0.000203"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-14T12:46:50.610078" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-14T12:46:49.609497" elapsed="1.001165"/>
+</kw>
+<kw name="Get Package Position" owner="lib">
+<msg time="2025-08-14T12:46:50.679959" level="INFO">${final_package_x} = (np.int64(473), np.int64(251))</msg>
+<var>${final_package_x}</var>
+<arg>1</arg>
+<doc>Finds a package by its image and returns its on-screen coordinates.</doc>
+<status status="PASS" start="2025-08-14T12:46:50.611704" elapsed="0.068376"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Package 1 final position: ${final_package_x}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-14T12:46:50.680372" elapsed="0.000246"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<arg>${initial_package_x}</arg>
+<arg>${final_package_x}</arg>
+<arg>Package did not move.</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2025-08-14T12:46:50.680845" elapsed="0.000211"/>
+</kw>
+<kw name="Close Simulation" owner="lib">
+<msg time="2025-08-14T12:46:50.681626" level="INFO">Simulation closed.</msg>
+<doc>Closes the simulation application.</doc>
+<status status="PASS" start="2025-08-14T12:46:50.681387" elapsed="0.000334"/>
+</kw>
+<doc>Starts the simulation and verifies that a robot moves from its starting position.</doc>
+<status status="PASS" start="2025-08-14T12:46:41.376918" elapsed="9.305004"/>
+</test>
+<status status="PASS" start="2025-08-14T12:46:41.209792" elapsed="9.473027"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test Simulation" id="s1" pass="1" fail="0" skip="0">Test Simulation</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
